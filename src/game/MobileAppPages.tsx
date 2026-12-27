@@ -154,7 +154,7 @@ export function Settings({ app, hasTiltSensor, patch, go, onHaptic, onResetDefau
     {toggle('haptics', 'Vibration')}{toggle('effects', 'Effects')}{toggle('reducedMotion', 'Reduced motion')}
     {hasTiltSensor && c.steeringMode === 'tilt' && toggle('invertTilt', 'Invert tilt')}
     <button type="button" onClick={() => { onHaptic?.('tap'); onResetDefaults(); }}><Icon name="restart" />Reset settings</button>
-    <p className="credit">WindWay by Waqar Ahmed. Car models by <a href="https://sketchfab.com/MattsActuallyUsefulModels" target="_blank" rel="noreferrer">MattsActuallyUsefulModels</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a> (<a href={`${import.meta.env.BASE_URL}MODEL_CREDITS.md`} onClick={(event) => { event.preventDefault(); go('credits'); }}>full credits</a>).</p>
+    <p className="credit">University adaptation presented by Arash Latifi (دانشگاه ملی مهارت ـ دانشکده شهید شمسی‌پور, game-development course, دکتر میثاق جواهریان). Original WindWay by Waqar Ahmed. Car models by <a href="https://sketchfab.com/MattsActuallyUsefulModels" target="_blank" rel="noreferrer">MattsActuallyUsefulModels</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a> (<a href={`${import.meta.env.BASE_URL}MODEL_CREDITS.md`} onClick={(event) => { event.preventDefault(); go('credits'); }}>full credits</a>).</p>
   </div>;
 }
 

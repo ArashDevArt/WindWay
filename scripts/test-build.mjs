@@ -3,8 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
 const root = resolve('dist');
-const repository = process.env.GITHUB_REPOSITORY?.split('/').at(-1) ?? 'WindWay';
-const base = `/${repository}/`;
+const base = '/';
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 let checks = 0;
 function check(name, action) { action(); checks++; console.log(`PASS ${name}`); }
@@ -26,7 +25,7 @@ check('production entry and every local HTML asset use the current repository pa
 });
 check('boot screen, retry feedback, install details and canonical sharing links are in the HTML', () => {
   assert(html.includes('boot-retry') && html.includes('could not load'));
-  assert(html.includes(`https://waqar-743.github.io/${repository}/`));
+  assert(html.includes('https://windway-game.arashdevarts.workers.dev/'));
   assert(html.includes('prefers-reduced-motion'));
   for (const icon of JSON.parse(readFileSync(localFile('app/manifest.webmanifest'), 'utf8')).icons) localFile(new URL(icon.src, `https://windway.test${base}app/`).pathname);
   localFile('app/social.jpg');
@@ -51,8 +50,8 @@ check('every illustration listed in a pack manifest is included in the deploymen
 check('both game cars, attribution, no-Jekyll marker and helpful 404 page ship together', () => {
   for (const file of ['models/mclaren-mcl38/f1_2024_mclaren_mcl38.glb', 'models/mercedes-w14/f1_2023_mercedes_amg_w14_e_performance_s1.glb', 'models/mclaren-mcl38/race.glb', 'models/mercedes-w14/race.glb', 'MODEL_CREDITS.md', '.nojekyll']) localFile(file);
   const recovery = readFileSync(localFile('404.html'), 'utf8');
-  assert(recovery.includes(`https://waqar-743.github.io/${repository}/`));
-  assert(recovery.includes('Waqar Ahmed') && recovery.includes('Back to Windway'));
+  assert(recovery.includes('https://windway-game.arashdevarts.workers.dev/'));
+  assert(recovery.includes('Arash Latifi') && recovery.includes('Waqar Ahmed') && recovery.includes('Back to Windway'));
 });
 check('the site stays small and the offline worker lists only files that exist', () => {
   const walk = (folder) => readdirSync(folder, { withFileTypes: true }).reduce((sum, item) => sum + (item.isDirectory() ? walk(resolve(folder, item.name)) : statSync(resolve(folder, item.name)).size), 0);

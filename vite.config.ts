@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { offline } from './tools/offline'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
-const canonicalBase = '/WindWay/';
+const canonicalBase = '/';
 const legacyBases = ['/3D-Car-Design/', '/3D-Car-View/'];
 
 // Keep existing local bookmarks usable after the GitHub repository rename.

@@ -1,7 +1,7 @@
 import { TRACK_CLOSED } from './track';
 
 /** The player's name in results, saves and item ownership. */
-export const PLAYER = 'Waqar';
+export const PLAYER = 'Arash';
 
 export const entrants = [
   { name: 'Ahmed', model: 'Firecracker Aero', color: '#197aff', paint: 'Blue', number: '17' },

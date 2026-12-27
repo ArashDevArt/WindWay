@@ -13,7 +13,7 @@ const MAX_STATE = 65536, MAX_TIME = 604800;
 export const APP_MAPS = GAME_MAPS;
 
 export const APP_CREW = [
-  { id: 'waqar', name: 'Waqar', art: 'jungle-pack/waqar.svg' },
+  { id: 'waqar', name: 'Arash', art: 'jungle-pack/waqar.svg' },
   { id: 'imran', name: 'Imran', art: 'jungle-pack/imran.svg' },
   { id: 'tatheer', name: 'Tatheer', art: 'jungle-pack/tatheer.svg' },
   { id: 'snowman', name: 'Snowy', art: 'snow-pack/snowman.svg' },
